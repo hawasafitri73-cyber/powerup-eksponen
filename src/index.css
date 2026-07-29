@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-retro: "VT323", monospace;
+
+  /* Cheerful Retro/Arcade Palette Color Variables */
+  --color-brand-bg: #FCF8F2; /* Soft retro cream background */
+  --color-brand-coal: #1E293B; /* Retro charcoal borders and text */
+  --color-brand-pink: #FF407D; /* Sweet magenta pink */
+  --color-brand-green: #41B06E; /* Playful arcade mint green */
+  --color-brand-blue: #3572EF; /* Electric cheerful blue */
+  --color-brand-yellow: #FFC94A; /* Happy lemon yellow */
+  --color-brand-orange: #FF7F3E; /* Bright safety orange */
+}
+
+/* Base style overrides for the cheerful retro arcade theme */
+body {
+  background-color: #FCF8F2;
+  color: #1E293B;
+  /* Cheerful 80s/90s retro arcade background with grid and confetti elements */
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 64, 125, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(53, 114, 239, 0.05) 0%, transparent 40%),
+    linear-gradient(rgba(30, 41, 59, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 41, 59, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Neo-brutalist panel layout - clean, bold, 3D effect borders, extremely cheerful */
+.neo-card {
+  @apply bg-white border-4 border-[--color-brand-coal] rounded-2xl p-6 shadow-[5px_5px_0px_0px_var(--color-brand-coal)] transition-all text-[--color-brand-coal];
+}
+
+.neo-card-interactive {
+  @apply bg-white border-4 border-[--color-brand-coal] rounded-2xl p-6 shadow-[5px_5px_0px_0px_var(--color-brand-coal)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[7px_7px_0px_0px_var(--color-brand-coal)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_var(--color-brand-coal)] cursor-pointer transition-all text-[--color-brand-coal];
+}
+
+.neo-btn {
+  @apply font-bold px-6 py-3 border-4 border-[--color-brand-coal] rounded-xl shadow-[4px_4px_0px_0px_var(--color-brand-coal)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_var(--color-brand-coal)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_var(--color-brand-coal)] transition-all cursor-pointer flex items-center justify-center gap-2 text-[--color-brand-coal] font-display;
+}
+
+.neo-btn-sm {
+  @apply font-bold px-4 py-2 text-sm border-2 border-[--color-brand-coal] rounded-lg shadow-[2px_2px_0px_0px_var(--color-brand-coal)] hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[3px_3px_0px_0px_var(--color-brand-coal)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_var(--color-brand-coal)] transition-all cursor-pointer flex items-center justify-center gap-1.5 text-[--color-brand-coal] font-display;
+}
+
+.neo-input {
+  @apply w-full px-4 py-3 bg-white border-4 border-[--color-brand-coal] rounded-xl font-bold placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[--color-brand-pink] focus:shadow-[2px_2px_0px_0px_var(--color-brand-coal)] transition-all text-[--color-brand-coal];
+}
+
+/* Custom bounce animations */
+@keyframes cute-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-cute {
+  animation: cute-bounce 2s infinite ease-in-out;
+}
+
+
+
+
